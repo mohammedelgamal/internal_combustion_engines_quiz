@@ -1,0 +1,325 @@
+:root {
+    --primary-color: #58cc02;
+    --primary-hover: #46a302;
+    --secondary-color: #1cb0f6;
+    --danger-color: #ff4b4b;
+    --danger-hover: #ea2b2b;
+    --danger-bg: #ffdfe0;
+    --danger-text: #ea2b2b;
+    --success-bg: #d7ffb8;
+    --success-text: #58a700;
+    --text-color: #4b4b4b;
+    --text-light: #777;
+    --bg-color: #ffffff;
+    --border-color: #e5e5e5;
+    --card-bg: #ffffff;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #afafaf;
+    cursor: pointer;
+}
+
+.progress-container {
+    flex-grow: 1;
+    height: 16px;
+    background-color: #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 8px;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.streak {
+    color: #ff9600;
+}
+
+.hearts {
+    color: #ff4b4b;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.question-text {
+    font-size: 24px;
+    margin-bottom: 30px;
+    text-align: right;
+    line-height: 1.5;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.option-btn {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-family: inherit;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 0 var(--border-color);
+    color: var(--text-color);
+}
+
+.option-btn:hover {
+    background-color: #f7f7f7;
+}
+
+.option-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+.option-btn.selected {
+    border-color: var(--secondary-color);
+    background-color: #ddf4ff;
+    box-shadow: 0 4px 0 var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+.option-btn.correct {
+    border-color: var(--primary-color);
+    background-color: var(--success-bg);
+    box-shadow: 0 4px 0 var(--primary-color);
+    color: var(--success-text);
+}
+
+.option-btn.incorrect {
+    border-color: var(--danger-color);
+    background-color: var(--danger-bg);
+    box-shadow: 0 4px 0 var(--danger-color);
+    color: var(--danger-text);
+}
+
+/* Bottom Bar */
+.bottom-bar {
+    padding: 20px;
+    border-top: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: white;
+}
+
+.bottom-bar.correct-state {
+    background-color: var(--success-bg);
+    border-top-color: var(--success-bg);
+}
+
+.bottom-bar.incorrect-state {
+    background-color: var(--danger-bg);
+    border-top-color: var(--danger-bg);
+}
+
+.feedback-message {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feedback-message.hidden {
+    display: none;
+}
+
+.feedback-icon {
+    font-size: 32px;
+}
+
+.correct-state .feedback-icon {
+    color: var(--success-text);
+}
+
+.incorrect-state .feedback-icon {
+    color: var(--danger-text);
+}
+
+.feedback-text h2 {
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.correct-state .feedback-text h2 {
+    color: var(--success-text);
+}
+
+.incorrect-state .feedback-text h2 {
+    color: var(--danger-text);
+}
+
+.feedback-text p {
+    color: var(--text-color);
+    font-size: 16px;
+    margin: 0;
+}
+
+.btn {
+    border: none;
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 0 var(--primary-hover);
+}
+
+.primary-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--primary-hover);
+}
+
+.primary-btn.disabled {
+    background-color: #e5e5e5;
+    color: #afafaf;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.correct-state .primary-btn {
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 0 var(--primary-hover);
+}
+
+.incorrect-state .primary-btn {
+    background-color: var(--danger-color);
+    box-shadow: 0 4px 0 var(--danger-hover);
+}
+
+/* Screen */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.completion-content {
+    text-align: center;
+    padding: 40px;
+    max-width: 500px;
+}
+
+.success-img {
+    width: 150px;
+    margin-bottom: 20px;
+}
+
+.completion-content h2 {
+    font-size: 32px;
+    color: #ffc800;
+    margin-bottom: 10px;
+}
+
+.completion-content p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.summary-stat {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 15px;
+    padding: 15px 30px;
+}
+
+.summary-stat span {
+    color: var(--text-light);
+    font-size: 14px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.summary-stat strong {
+    font-size: 24px;
+    color: #ffc800;
+}

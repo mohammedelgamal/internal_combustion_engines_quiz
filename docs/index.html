@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار آلات الاحتراق الداخلي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header: Progress and Stats -->
+        <header class="header">
+            <button id="close-btn" class="icon-btn"><i class="fas fa-times"></i></button>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="stats">
+                <div class="stat streak">
+                    <i class="fas fa-fire"></i> <span id="streak-count">0</span>
+                </div>
+                <div class="stat hearts">
+                    <i class="fas fa-heart"></i> <span id="hearts-count">5</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content: Question and Options -->
+        <main class="main-content">
+            <h1 id="question-text" class="question-text">جاري تحميل الأسئلة...</h1>
+            
+            <div id="options-container" class="options-container">
+                <!-- Options will be generated here by JS -->
+            </div>
+        </main>
+
+        <!-- Bottom Feedback and Action Bar -->
+        <footer id="bottom-bar" class="bottom-bar">
+            <div id="feedback-message" class="feedback-message hidden">
+                <div class="feedback-icon">
+                    <i id="feedback-icon" class="fas fa-check-circle"></i>
+                </div>
+                <div class="feedback-text">
+                    <h2 id="feedback-title">عمل رائع!</h2>
+                    <p id="feedback-explanation"></p>
+                </div>
+            </div>
+            <button id="action-btn" class="btn primary-btn disabled" disabled>تحقق</button>
+        </footer>
+    </div>
+
+    <!-- Completion Screen -->
+    <div id="completion-screen" class="screen hidden">
+        <div class="completion-content">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Check_green_icon.svg/1200px-Check_green_icon.svg.png" alt="Success" class="success-img">
+            <h2>لقد أكملت التدريب!</h2>
+            <p>أنت تتقدم بخطوات رائعة في فهم آلات الاحتراق الداخلي.</p>
+            <div class="summary-stats">
+                <div class="summary-stat">
+                    <span>نقاط الخبرة</span>
+                    <strong id="xp-earned">+10</strong>
+                </div>
+                <div class="summary-stat">
+                    <span>الدقة</span>
+                    <strong id="accuracy-rate">100%</strong>
+                </div>
+            </div>
+            <button id="restart-btn" class="btn primary-btn">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
