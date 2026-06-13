@@ -30,7 +30,7 @@ function loadQuestions() {
         if (typeof QUESTIONS_DATA !== 'undefined' && Array.isArray(QUESTIONS_DATA)) {
             questions = QUESTIONS_DATA;
             if (questions.length === 0) {
-                questionText.textContent = "لا توجد أسئلة متوفرة حالياً. يرجى تشغيل برنامج توليد الأسئلة.";
+                questionText.textContent = "لا توجد أسئلة متوفرة حالياً.";
             } else {
                 startSession();
             }
